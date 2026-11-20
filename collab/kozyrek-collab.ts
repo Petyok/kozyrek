@@ -482,28 +482,35 @@ function sessionsMsg(): object {
 	return { t: "sessions", list: [...sessions.values()].map(s => s.meta()) };
 }
 
+const joining = new Set<string>(); // sids between the first await and sessions.set: a second click must not join again
+
 async function joinListed(label: string, instanceId: string): Promise<void> {
 	const sid = `${label}/${instanceId}`;
-	if (sessions.has(sid)) return;
-	const host = readHosts().find(h => h.label === label);
-	if (!host) throw new Error(`no host "${label}" in ${HOSTS_FILE}`);
-	let listed = listing.get(label)?.hosts.find(h => h.instanceId === instanceId);
-	let link: string;
+	if (sessions.has(sid) || joining.has(sid)) return;
+	joining.add(sid);
 	try {
-		if (!listed) throw new Error("not listed");
-		link = await linkFor(host, listed);
-	} catch {
-		// stale_generation or not listed yet: list again, once
-		const l = await listHost(host);
-		listing.set(label, l);
-		listed = l.hosts.find(h => h.instanceId === instanceId);
-		if (!listed) throw new Error(l.error || "that session is gone");
-		link = await linkFor(host, listed);
+		const host = readHosts().find(h => h.label === label);
+		if (!host) throw new Error(`no host "${label}" in ${HOSTS_FILE}`);
+		let listed = listing.get(label)?.hosts.find(h => h.instanceId === instanceId);
+		let link: string;
+		try {
+			if (!listed) throw new Error("not listed");
+			link = await linkFor(host, listed);
+		} catch {
+			// stale_generation or not listed yet: list again, once
+			const l = await listHost(host);
+			listing.set(label, l);
+			listed = l.hosts.find(h => h.instanceId === instanceId);
+			if (!listed) throw new Error(l.error || "that session is gone");
+			link = await linkFor(host, listed);
+		}
+		const s = new Session(sid, label, host, instanceId);
+		s.generation = listed.generation;
+		sessions.set(sid, s);
+		s.attach(link);
+	} finally {
+		joining.delete(sid);
 	}
-	const s = new Session(sid, label, host, instanceId);
-	s.generation = listed.generation;
-	sessions.set(sid, s);
-	s.attach(link);
 	broadcast(hostsMsg());
 	scheduleMeta();
 }
