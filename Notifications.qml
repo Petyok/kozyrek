@@ -60,6 +60,14 @@ Scope {
             id: stack
             width: parent.width
             spacing: 8
+            // macOS banners: a new one slides in from the right, the rest glide into place
+            add: Transition {
+                NumberAnimation { property: "x"; from: 60; duration: 320; easing.type: Easing.OutCubic }
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 220; easing.type: Easing.OutCubic }
+            }
+            move: Transition {
+                NumberAnimation { property: "y"; duration: 260; easing.type: Easing.OutCubic }
+            }
             Repeater {
                 model: ScriptModel { values: root.shown }
                 Rectangle {

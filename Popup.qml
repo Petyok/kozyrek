@@ -32,6 +32,7 @@ PopupWindow {
 
     onOpenChanged: {
         if (open) {
+            appear.restart()
             anchor.window = Kozy.bar
             // A pill living in the overflow popup has no place on the bar: hang off the chevron.
             anchor.item = Kozy.overflow?.holds(pill) ? Kozy.overflow : pill
@@ -49,12 +50,21 @@ PopupWindow {
         onCleared: popup.open = false
     }
 
+    // macOS menu: fades in while dropping a few pixels into place
     Rectangle {
+        id: sheet
         anchors.fill: parent
         radius: 18
         color: Theme.bg
         border.color: Theme.faint
         border.width: 1
+        opacity: 0
+        transform: Translate { id: drop }
+        ParallelAnimation {
+            id: appear
+            NumberAnimation { target: sheet; property: "opacity"; from: 0; to: 1; duration: 180; easing.type: Easing.OutCubic }
+            NumberAnimation { target: drop; property: "y"; from: -6; to: 0; duration: 240; easing.type: Easing.OutCubic }
+        }
         focus: popup.open
         Keys.onEscapePressed: popup.open = false
         Column {
