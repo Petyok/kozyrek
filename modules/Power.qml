@@ -5,7 +5,7 @@ import "../" as K
 K.Pill {
     id: pill
     active: menu.open
-    Text { text: "⏻"; color: K.Theme.text; font.pixelSize: 15; font.family: K.Theme.iconFont }
+    Text { text: "\u{F303}"; color: K.Theme.text; font.pixelSize: 16; font.family: K.Theme.iconFont } // Arch logo in the Apple-menu spot
     onClicked: menu.open = !menu.open
 
     K.Popup {

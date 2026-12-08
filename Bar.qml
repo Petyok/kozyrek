@@ -22,9 +22,16 @@ PanelWindow {
     exclusionMode: Kozy.devMode ? ExclusionMode.Ignore : ExclusionMode.Auto
     Component.onCompleted: Kozy.bar = bar
 
+    Rectangle {
+        anchors.fill: parent
+        color: Theme.barBg
+        // hairline under the strip, like the macOS menu bar edge
+        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: "#14ffffff" }
+    }
+
     Row {
         id: leftRow
-        anchors { left: parent.left; leftMargin: Theme.pad; top: parent.top; topMargin: Theme.pad }
+        anchors { left: parent.left; leftMargin: Theme.pad; verticalCenter: parent.verticalCenter }
         spacing: 6
     }
     // Centred while it fits; when a side zone grows into the middle (a connected
@@ -34,12 +41,12 @@ PanelWindow {
         id: centerRow
         x: Math.max(leftRow.x + leftRow.width + spacing,
                     Math.min(rightRow.x - spacing - width, (parent.width - width) / 2))
-        anchors { top: parent.top; topMargin: Theme.pad }
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 6
     }
     Row {
         id: rightRow
-        anchors { right: parent.right; rightMargin: Theme.pad; top: parent.top; topMargin: Theme.pad }
+        anchors { right: parent.right; rightMargin: Theme.pad; verticalCenter: parent.verticalCenter }
         spacing: 6
     }
 }

@@ -50,7 +50,7 @@ K.Pill {
             }
             Rectangle {
                 visible: ws.modelData.focused
-                anchors { bottom: parent.bottom; bottomMargin: 5; horizontalCenter: parent.horizontalCenter }
+                anchors { bottom: parent.bottom; bottomMargin: 1; horizontalCenter: parent.horizontalCenter }
                 width: Math.max(14, icons.implicitWidth); height: 2; radius: 1
                 color: K.Theme.accent
             }

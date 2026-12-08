@@ -13,8 +13,9 @@ K.Pill {
     Text {
         id: text
         text: Hyprland.activeToplevel?.title ?? ""
-        color: K.Theme.dim
+        color: K.Theme.text
         font.pixelSize: K.Theme.fontPx
+        font.weight: Font.DemiBold   // the bold app name next to the logo, as on macOS
         elide: Text.ElideRight
         width: Math.min(implicitWidth, Math.max(0, pill.room))
         anchors.verticalCenter: parent.verticalCenter

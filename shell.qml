@@ -9,14 +9,14 @@ import "zhor" as Z
 ShellRoot {
     Bar {
         left:   [ M.Power {}, M.Workspaces {}, M.WindowTitle {} ]
-        // Screen recording sits next to the clock: the right zone already reaches it,
-        // and a centred pair keeps clear of both sides while it records.
-        center: [ M.Clock {}, M.ScreenRec { id: screenrec } ]
+        // The clock sits at the right end, as on macOS; the centre only holds
+        // the screen-recording pill while it records.
+        center: [ M.ScreenRec { id: screenrec } ]
         // Overflow first: Windows 7's "show hidden icons" chevron, left of the
         // notification icons. Rec, КРЕПОСТНОЙ, omp chat, TV and the tray live in its
         // popup and step out onto the bar while `loud`; Rec then comes right after it,
         // so its changing width shifts no other pill.
-        right:  [ M.Overflow { items: [rec, krep, collabPill, tvPill] }, M.Rec { id: rec }, Z.Zhor { id: zhor; fsActive: Kozy.fsActive; cPill: "#1effffff"; pillRadius: Theme.radius; anchors.verticalCenter: parent.verticalCenter }, M.Krepostnoy { id: krep }, M.Collab { id: collabPill; svc: collab }, M.Vpn {}, M.Layout {}, M.Tv { id: tvPill; on: tv.open; onClicked: tv.toggle() }, M.Dnd {}, M.Volume {}, M.Ping { id: pingPill }, M.Network { ping: pingPill }, M.Bluetooth {}, M.Battery {} ]
+        right:  [ M.Overflow { items: [rec, krep, collabPill, tvPill] }, M.Rec { id: rec }, Z.Zhor { id: zhor; fsActive: Kozy.fsActive; cPill: "transparent"; pillEdge: false; pillRadius: Theme.pillRadius; implicitHeight: Theme.pillH; anchors.verticalCenter: parent.verticalCenter }, M.Krepostnoy { id: krep }, M.Collab { id: collabPill; svc: collab }, M.Vpn {}, M.Layout {}, M.Tv { id: tvPill; on: tv.open; onClicked: tv.toggle() }, M.Dnd {}, M.Volume {}, M.Ping { id: pingPill }, M.Network { ping: pingPill }, M.Bluetooth {}, M.Battery {}, M.Clock {} ]
     }
     Osd {}
     Dictation { id: dict }

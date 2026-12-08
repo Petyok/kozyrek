@@ -12,10 +12,13 @@ QtObject {
     readonly property color good:   "#4ade80"
     readonly property color bad:    "#e05561"
 
-    readonly property int barH:   51
-    readonly property int pillH:  34
+    // macOS-style menu bar: one thin translucent strip, flat items on it
+    readonly property color barBg: "#a6101420"
+    readonly property int barH:   30
+    readonly property int pillH:  24
     readonly property int pad:    8
     readonly property int radius: 12
+    readonly property int pillRadius: 6
     readonly property int fontPx: 13
     readonly property string iconFont: "Symbols Nerd Font"
 }

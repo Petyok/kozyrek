@@ -15,9 +15,11 @@ Measured on the target laptop (i5-5350U, 8 GB), 10 min idle after the switch: **
 
 ## What's in the bar
 
+A macOS-style menu bar: one frosted strip across the top, flat items.
+
 | left | center | right |
 |---|---|---|
-| power menu · workspaces (app icons) · window title | [zhor](https://github.com/Petyok/zhor) · clock / calendar / weather / timers + alarms · screen recording | call recorder · omp chat · VPN pills · keyboard layout · DND · volume · ping · wifi · bluetooth · battery · tray |
+| power menu · workspaces (app icons) · window title | screen recording (while it records) | call recorder · omp chat · [zhor](https://github.com/Petyok/zhor) · VPN pills · keyboard layout · DND · volume · ping · wifi · bluetooth · battery · clock / calendar / weather / timers + alarms · tray |
 
 Plus: notification popups (top-right, DND, actions, images) and an OSD for
 volume / screen brightness / keyboard brightness driven over IPC.
@@ -28,7 +30,7 @@ The call recorder is one pill: click to record a call, click again, answer
 headphones (echo cancellation on the mic, the other side taken from the
 speaker output). Setup, internals and limits: [docs/rec.md](docs/rec.md).
 
-Screen recording shows next to the clock while `wf-recorder` runs: a red
+Screen recording shows in the middle of the bar while `wf-recorder` runs: a red
 camera, the elapsed time and whether the mic is in the recording. Click stops,
 right click toggles the mic. Recording an area also dims the rest of the screen,
 rings the area in red and floats the same controls (time, mic, Stop) just

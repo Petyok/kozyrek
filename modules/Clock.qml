@@ -142,16 +142,13 @@ K.Pill {
     }
 
     // ── pill content ──
-    Text { text: root.loaded ? root.wmo(root.curCode)[0] : "🕐"; font.pixelSize: 16; anchors.verticalCenter: parent.verticalCenter }
-    Column {
-        spacing: -1
-        anchors.verticalCenter: parent.verticalCenter
-        Text {
-            text: root.items.length ? (root.items[0].kind === "alarm" ? "⏰ " : "⏳ ") + root.itemWhen(root.items[0], root.now) : root.ddmm(root.now)
-            color: root.items.length ? K.Theme.accent : K.Theme.dim; font.pixelSize: 10; anchors.horizontalCenter: parent.horizontalCenter
-        }
-        Text { text: root.hhmm(root.now); color: K.Theme.text; font.pixelSize: K.Theme.fontPx; font.bold: true; anchors.horizontalCenter: parent.horizontalCenter }
+    // One line like the macOS menu bar clock: weather, date (or the next timer), time
+    Text { text: root.loaded ? root.wmo(root.curCode)[0] : "🕐"; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
+    Text {
+        text: root.items.length ? (root.items[0].kind === "alarm" ? "⏰ " : "⏳ ") + root.itemWhen(root.items[0], root.now) : root.ddmm(root.now)
+        color: root.items.length ? K.Theme.accent : K.Theme.text; font.pixelSize: K.Theme.fontPx; anchors.verticalCenter: parent.verticalCenter
     }
+    Text { text: root.hhmm(root.now); color: K.Theme.text; font.pixelSize: K.Theme.fontPx; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
 
     // ── dropdown ──
     K.Popup {

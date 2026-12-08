@@ -14,10 +14,12 @@ Rectangle {
 
     implicitWidth: inner.implicitWidth + 24
     implicitHeight: Theme.pillH
-    radius: Theme.radius
-    color: active ? Theme.accent : (hovered ? "#33ffffff" : "#1effffff")
-    border.width: 1
-    border.color: active ? "transparent" : edge
+    radius: Theme.pillRadius
+    // Flat like a macOS menu bar item: no fill until hovered or open
+    color: active ? "#40ffffff" : (hovered ? "#24ffffff" : "transparent")
+    // A border only when a module raises it (recording, a question waiting)
+    border.width: active || Qt.colorEqual(edge, Theme.faint) ? 0 : 1
+    border.color: edge
     Behavior on color { ColorAnimation { duration: 120 } }
 
     // Declared before `inner` so it paints under the content. A rectangular clip
