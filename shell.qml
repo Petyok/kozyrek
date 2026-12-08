@@ -22,10 +22,17 @@ ShellRoot {
     Dictation { id: dict }
     Tv { id: tv }
     Collab { id: collab }
+    Overview { id: overview }
     // Two notification daemons cannot share the D-Bus name; in dev mode the
     // live HyprPanel owns it, so this stays unloaded there.
     Loader { active: !Kozy.devMode; sourceComponent: Notifications {} }
 
+    IpcHandler {
+        target: "overview"
+        function open(): void { overview.show() }
+        function close(): void { overview.hide() }
+        function toggle(): void { overview.toggle() }
+    }
     IpcHandler {
         target: "zhor"
         function toggle(): void { zhor.toggle() }

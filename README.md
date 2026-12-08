@@ -21,8 +21,9 @@ A macOS-style menu bar: one frosted strip across the top, flat items.
 |---|---|---|
 | power menu · workspaces (app icons) · window title | screen recording (while it records) | call recorder · omp chat · [zhor](https://github.com/Petyok/zhor) · VPN pills · keyboard layout · DND · volume · ping · wifi · bluetooth · battery · clock / calendar / weather / timers + alarms · tray |
 
-Plus: notification popups (top-right, DND, actions, images) and an OSD for
-volume / screen brightness / keyboard brightness driven over IPC.
+Plus: notification popups (top-right, DND, actions, images), an OSD for
+volume / screen brightness / keyboard brightness driven over IPC, and Mission
+Control (`ipc call overview open`): all workspaces with live window thumbnails.
 
 The call recorder is one pill: click to record a call, click again, answer
 "Turn recorded audio to text?", and a local speaker-labelled transcript

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Mission Control (`Overview.qml`): every workspace of the focused monitor as a card with live window thumbnails over a dimmed backdrop. Click a window to focus it, a card to switch to it; Esc or a click on the backdrop closes. `overview` IPC target: `qs -c kozyrek ipc call overview open|close|toggle` (bound to a 3-finger swipe up/down in hyprland.lua). Sends Lua dispatches, as the Lua config no longer parses `dispatch workspace N`.
 - TV remote overlay (`Tv.qml`, `tv/tvd.py`, `tv/tvctl`) for CVTE / MHShare TVs: touchpad, d-pad, Back/Home/Menu, volume, keyboard control while it has focus. `tv` IPC target: `ipc call tv toggle` / `ipc call tv key volup`. See `docs/tv.md`.
 - Screen mirroring to the TV: "Mirror my screen" in the TV overlay / `tvctl mirror on|off` (`tv/mirror.py`, a Cast Streaming sender for the TV's "Chrome Mirroring" receiver; VAAPI or x264 video, plus what the laptop plays as Opus). Mouse wheel over the touchpad sends d-pad Up/Down (scrolls pages); the apps strip scrolls with the wheel and no longer shows duplicates. See `docs/tv.md`.
 - `tvctl yt <link|id>` and a "YouTube link" field in the TV overlay: open a YouTube video or playlist in the TV's own YouTube app (adb VIEW intent), streamed from YouTube, nothing sent from the laptop. "Mirror a window" button / `tvctl mirror window` (experimental, portal window picker).
