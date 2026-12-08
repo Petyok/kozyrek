@@ -54,7 +54,8 @@ K.Pill {
                 width: Math.max(14, icons.implicitWidth); height: 2; radius: 1
                 color: K.Theme.accent
             }
-            MouseArea { anchors.fill: parent; onClicked: ws.modelData.activate() }
+            // activate() sends the legacy "workspace N", which Hyprland's Lua config no longer parses
+            MouseArea { anchors.fill: parent; onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + ws.modelData.id + '" })') }
         }
     }
 }
