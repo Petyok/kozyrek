@@ -2,7 +2,8 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property color bg:     "#e6141826"
+    // Translucent like macOS panels; Hyprland blurs what is behind (layer rules on kozyrek-*)
+    readonly property color bg:     "#bf141826"
     readonly property color accent: "#b69ad6"
     readonly property color text:   "#eef1fa"
     readonly property color dim:    "#a6b6c4d8"

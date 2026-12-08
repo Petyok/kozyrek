@@ -46,8 +46,9 @@ Scope {
 
     PanelWindow {
         visible: osd.shown   // Overlay layer: shown over fullscreen too, like swayosd did
-        anchors { bottom: true }
-        margins { bottom: 120 }
+        // top centre under the bar: macOS-style HUD that stays clear of the notification banners
+        anchors { top: true }
+        margins { top: Theme.barH + 8 }
         implicitWidth: 280
         implicitHeight: 56
         color: "transparent"
@@ -74,7 +75,7 @@ Scope {
                     Rectangle {
                         width: parent.width * Math.min(1, osd.level / (osd.kind === "vol" ? 1.5 : 1))
                         height: parent.height; radius: 3
-                        color: osd.muted ? Theme.dim : (osd.kind === "vol" && osd.level > 1) ? Theme.warn : Theme.accent
+                        color: osd.muted ? Theme.dim : (osd.kind === "vol" && osd.level > 1) ? Theme.warn : Theme.text
                         Behavior on width { NumberAnimation { duration: 80 } }
                     }
                 }

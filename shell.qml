@@ -23,6 +23,8 @@ ShellRoot {
     Tv { id: tv }
     Collab { id: collab }
     Overview { id: overview }
+    Corners { overview: overview }
+    Switcher {}
     // Two notification daemons cannot share the D-Bus name; in dev mode the
     // live HyprPanel owns it, so this stays unloaded there.
     Loader { active: !Kozy.devMode; sourceComponent: Notifications {} }
