@@ -117,7 +117,7 @@ Scope {
                         }
                         Text {
                             text: "Desktop " + (ws.index + 1)
-                            color: ws.modelData.focused ? Theme.text : Theme.dim
+                            color: ws.modelData.focused ? "#eef1fa" : "#a6b6c4d8"   // always on the dark backdrop
                             font.pixelSize: 12
                             anchors.horizontalCenter: parent.horizontalCenter
                         }

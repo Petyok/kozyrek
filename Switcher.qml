@@ -41,6 +41,7 @@ Scope {
     GlobalShortcut { name: "switcher-next";   onPressed: root.step(1) }
     GlobalShortcut { name: "switcher-prev";   onPressed: root.step(-1) }
     GlobalShortcut { name: "switcher-commit"; onPressed: root.commit() }
+    GlobalShortcut { name: "switcher-cancel"; onPressed: root.open = false }   // Esc while Cmd is held
 
     PanelWindow {
         visible: root.open   // no anchors: the compositor centres it
@@ -75,7 +76,7 @@ Scope {
                         readonly property var entry: cls ? DesktopEntries.heuristicLookup(cls) : null
                         readonly property bool hasIcon: (entry?.icon ?? "") !== "" && Quickshell.hasThemeIcon(entry.icon)
                         width: 92; height: 92; radius: 16
-                        color: index === root.sel ? "#38ffffff" : "transparent"
+                        color: index === root.sel ? Theme.veil(0x38) : "transparent"
                         IconImage {
                             anchors.centerIn: parent
                             implicitSize: 72

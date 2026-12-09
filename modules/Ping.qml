@@ -103,7 +103,7 @@ K.Pill {
                 model: menu.ranges
                 Rectangle {
                     width: (menu.colW - 6 * 4) / 7; height: 26; radius: 8
-                    color: index === menu.sel ? K.Theme.accent : chipMA.containsMouse ? "#33ffffff" : "#1effffff"
+                    color: index === menu.sel ? K.Theme.accent : chipMA.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                     Text { anchors.centerIn: parent; text: modelData[0]; color: K.Theme.text; font.pixelSize: 12 }
                     MouseArea { id: chipMA; anchors.fill: parent; hoverEnabled: true; onClicked: menu.sel = index }
                 }
@@ -120,10 +120,10 @@ K.Pill {
                 onPaint: {
                     var c = getContext("2d"), b = menu.bins, n = menu.nbins, w = width / n, H = height, s = menu.scale
                     c.reset()
-                    c.fillStyle = "#14ffffff"; c.fillRect(0, H / 2, width, 1)          // half-scale line
+                    c.fillStyle = K.Theme.veil(0x14); c.fillRect(0, H / 2, width, 1)          // half-scale line
                     for (var i = 0; i < n; i++) {
                         var x = i * w
-                        if (i === hover) { c.fillStyle = "#26ffffff"; c.fillRect(x, 0, w, H) }
+                        if (i === hover) { c.fillStyle = K.Theme.veil(0x26); c.fillRect(x, 0, w, H) }
                         if (!b[i]) continue
                         var bw = Math.max(1, w - 0.5)
                         if (b[i].avg >= 0) {

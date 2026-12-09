@@ -16,7 +16,7 @@ Rectangle {
     implicitHeight: Theme.pillH
     radius: Theme.pillRadius
     // Flat like a macOS menu bar item: no fill until hovered or open
-    color: active ? "#40ffffff" : (hovered ? "#24ffffff" : "transparent")
+    color: active ? Theme.veil(0x40) : (hovered ? Theme.veil(0x24) : "transparent")
     // A border only when a module raises it (recording, a question waiting)
     border.width: active || Qt.colorEqual(edge, Theme.faint) ? 0 : 1
     border.color: edge

@@ -72,7 +72,7 @@ K.Pill {
             model: menu.list
             Rectangle {
                 width: menu.colW; height: 32; radius: 8
-                color: ma.containsMouse ? "#33ffffff" : "transparent"
+                color: ma.containsMouse ? K.Theme.veil(0x33) : "transparent"
                 Row {
                     anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
                     spacing: 8
@@ -94,7 +94,7 @@ K.Pill {
                     id: pskField
                     width: menu.colW - 70; echoMode: TextInput.Password
                     color: K.Theme.text; placeholderText: "••••••••"
-                    background: Rectangle { radius: 8; color: "#1effffff"; border.color: K.Theme.faint }
+                    background: Rectangle { radius: 8; color: K.Theme.veil(0x1e); border.color: K.Theme.faint }
                     onAccepted: { root.pskFor.connectWithPsk(text); root.pending = root.pskFor }
                 }
                 Button { text: "Join"; width: 64; onClicked: pskField.accepted() }

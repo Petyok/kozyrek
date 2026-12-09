@@ -20,7 +20,7 @@ K.Pill {
     property var now: new Date()
     Timer { interval: 1000; repeat: true; running: true; onTriggered: { root.now = new Date(); root.check() } }
     function hhmm(d) { return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2) }
-    function ddmm(d) { return ("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2) }
+    function macDate(d) { return d.toLocaleDateString(Qt.locale("en_US"), "ddd d MMM") }   // Wed 9 Dec
     function isoHM(iso) { return root.hhmm(new Date(iso)) }
     readonly property var monthNames: ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"]
     readonly property var monthGen:   ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]
@@ -145,7 +145,7 @@ K.Pill {
     // One line like the macOS menu bar clock: weather, date (or the next timer), time
     Text { text: root.loaded ? root.wmo(root.curCode)[0] : "🕐"; font.pixelSize: 14; anchors.verticalCenter: parent.verticalCenter }
     Text {
-        text: root.items.length ? (root.items[0].kind === "alarm" ? "⏰ " : "⏳ ") + root.itemWhen(root.items[0], root.now) : root.ddmm(root.now)
+        text: root.items.length ? (root.items[0].kind === "alarm" ? "⏰ " : "⏳ ") + root.itemWhen(root.items[0], root.now) : root.macDate(root.now)
         color: root.items.length ? K.Theme.accent : K.Theme.text; font.pixelSize: K.Theme.fontPx; anchors.verticalCenter: parent.verticalCenter
     }
     Text { text: root.hhmm(root.now); color: K.Theme.text; font.pixelSize: K.Theme.fontPx; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
@@ -175,7 +175,7 @@ K.Pill {
                     model: [ {t:"«", d:-12}, {t:"‹", d:-1} ]
                     Rectangle {
                         width: 26; height: 26; radius: 8
-                        color: navMA.containsMouse ? "#33ffffff" : "transparent"
+                        color: navMA.containsMouse ? K.Theme.veil(0x33) : "transparent"
                         Text { anchors.centerIn: parent; text: modelData.t; color: K.Theme.text; font.pixelSize: 16 }
                         MouseArea { id: navMA; anchors.fill: parent; hoverEnabled: true
                             onClicked: modelData.d === -12 ? root.shiftYear(-1) : root.shiftMonth(-1) }
@@ -192,7 +192,7 @@ K.Pill {
                     model: [ {t:"›", d:1}, {t:"»", d:12} ]
                     Rectangle {
                         width: 26; height: 26; radius: 8
-                        color: navMA2.containsMouse ? "#33ffffff" : "transparent"
+                        color: navMA2.containsMouse ? K.Theme.veil(0x33) : "transparent"
                         Text { anchors.centerIn: parent; text: modelData.t; color: K.Theme.text; font.pixelSize: 16 }
                         MouseArea { id: navMA2; anchors.fill: parent; hoverEnabled: true
                             onClicked: modelData.d === 12 ? root.shiftYear(1) : root.shiftMonth(1) }
@@ -290,14 +290,14 @@ K.Pill {
                 id: addField
                 width: menu.colW - 3 * 34 - 3 * 6; height: 28; font.pixelSize: 12
                 color: K.Theme.text; placeholderTextColor: K.Theme.dim; placeholderText: "10m · 07:30 название"
-                background: Rectangle { radius: 8; color: "#1effffff"; border.color: root.badInput ? K.Theme.bad : K.Theme.faint }
+                background: Rectangle { radius: 8; color: K.Theme.veil(0x1e); border.color: root.badInput ? K.Theme.bad : K.Theme.faint }
                 onTextEdited: root.badInput = false
                 onAccepted: { if (root.addItem(text)) text = ""; else root.badInput = true }
             }
             Repeater {
                 model: ["5m", "10m", "30m"]
                 Rectangle {
-                    width: 34; height: 28; radius: 8; color: chipMA.containsMouse ? "#33ffffff" : "#1effffff"
+                    width: 34; height: 28; radius: 8; color: chipMA.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                     Text { anchors.centerIn: parent; text: modelData; color: K.Theme.text; font.pixelSize: 12 }
                     MouseArea { id: chipMA; anchors.fill: parent; hoverEnabled: true; onClicked: root.addItem(modelData) }
                 }

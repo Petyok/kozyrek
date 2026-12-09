@@ -37,7 +37,7 @@ K.Pill {
     progress: vs === "working" && status.deadline
         ? (now - sinceMs) / (Date.parse(status.deadline) - sinceMs) : -1
     edge: vs === "stuck" ? K.Theme.warn : K.Theme.faint
-    color: vs === "dead" ? K.Theme.bad : active ? K.Theme.accent : hovered ? "#33ffffff" : "#1effffff"
+    color: vs === "dead" ? K.Theme.bad : active ? K.Theme.accent : hovered ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
 
     function plural(n, one, few, many) {
         var m = n % 100, d = n % 10
@@ -180,7 +180,7 @@ K.Pill {
                         Rectangle {
                             visible: modelData.show
                             width: btnTxt.implicitWidth + 16; height: 24; radius: 8
-                            color: btnMA.containsMouse ? "#33ffffff" : "#1effffff"
+                            color: btnMA.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                             Text { id: btnTxt; anchors.centerIn: parent; text: modelData.label; color: K.Theme.text; font.pixelSize: 11 }
                             MouseArea { id: btnMA; anchors.fill: parent; hoverEnabled: true; onClicked: modelData.run() }
                         }

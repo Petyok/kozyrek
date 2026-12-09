@@ -120,7 +120,7 @@ Scope {
                                     model: actRow.note.actions.filter(a => a.identifier !== "default")
                                     Rectangle {
                                         height: 24; width: lbl.implicitWidth + 16; radius: 8
-                                        color: bma.containsMouse ? Theme.accent : "#1effffff"; border.color: Theme.faint
+                                        color: bma.containsMouse ? Theme.accent : Theme.veil(0x1e); border.color: Theme.faint
                                         Text { id: lbl; anchors.centerIn: parent; text: modelData.text; color: Theme.text; font.pixelSize: 11 }
                                         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; onClicked: { modelData.invoke(); parent.parent.note.dismiss() } }
                                     }

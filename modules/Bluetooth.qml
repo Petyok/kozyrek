@@ -45,7 +45,7 @@ K.Pill {
             model: menu.list
             Rectangle {
                 width: menu.colW; height: 32; radius: 8
-                color: ma.containsMouse ? "#33ffffff" : "transparent"
+                color: ma.containsMouse ? K.Theme.veil(0x33) : "transparent"
                 Row {
                     anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
                     spacing: 8

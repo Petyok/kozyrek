@@ -21,7 +21,7 @@ K.Pill {
             ]
             Rectangle {
                 width: parent.width; height: 36; radius: 10
-                color: ma.containsMouse ? "#33ffffff" : "transparent"
+                color: ma.containsMouse ? K.Theme.veil(0x33) : "transparent"
                 Row {
                     anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
                     spacing: 10

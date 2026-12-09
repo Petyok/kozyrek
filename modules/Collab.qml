@@ -48,7 +48,7 @@ K.Pill {
         property color fg: K.Theme.text
         signal hit()
         width: bt.implicitWidth + 16; height: 24; radius: 8
-        color: bma.containsMouse ? "#33ffffff" : "#1effffff"
+        color: bma.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
         Text { id: bt; anchors.centerIn: parent; text: b.label; color: b.fg; font.pixelSize: 11 }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.hit() }
     }
@@ -130,7 +130,7 @@ K.Pill {
             Rectangle {
                 visible: rv.k === "tool"
                 width: parent.width; implicitHeight: tc.implicitHeight + 12
-                radius: 10; color: "#12ffffff"
+                radius: 10; color: K.Theme.veil(0x12)
                 border.width: 1; border.color: rv.k === "tool" && rv.r.err ? K.Theme.bad : K.Theme.faint
                 Column {
                     id: tc
@@ -242,7 +242,7 @@ K.Pill {
                     required property var modelData
                     readonly property bool on: pill.svc.sid === modelData.sid
                     width: tr.implicitWidth + 20; height: 28; radius: 9
-                    color: on ? K.Theme.today : tma.containsMouse ? "#33ffffff" : "#1effffff"
+                    color: on ? K.Theme.today : tma.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                     border.width: 1; border.color: modelData.ask ? K.Theme.warn : "transparent"
                     Row {
                         id: tr
@@ -271,7 +271,7 @@ K.Pill {
             }
             Rectangle {
                 width: 28; height: 28; radius: 9
-                color: pill.svc.sid === "" ? K.Theme.today : pma.containsMouse ? "#33ffffff" : "#1effffff"
+                color: pill.svc.sid === "" ? K.Theme.today : pma.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                 Text { anchors.centerIn: parent; text: "+"; color: K.Theme.text; font.pixelSize: 15 }
                 MouseArea { id: pma; anchors.fill: parent; hoverEnabled: true; onClicked: pill.svc.show("", "") }
             }
@@ -343,7 +343,7 @@ K.Pill {
                 }
             }
             Rectangle {
-                width: pop.colW; height: 32; radius: 10; color: "#14ffffff"
+                width: pop.colW; height: 32; radius: 10; color: K.Theme.veil(0x14)
                 border.width: 1; border.color: linkIn.activeFocus ? K.Theme.accent : K.Theme.faint
                 Text {
                     anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
@@ -417,7 +417,7 @@ K.Pill {
                         id: ag
                         required property var modelData
                         width: Math.min(agr.implicitWidth + 16, pop.colW); height: 24; radius: 8
-                        color: agma.containsMouse ? "#33ffffff" : "#1effffff"
+                        color: agma.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                         Row {
                             id: agr
                             anchors.centerIn: parent
@@ -519,7 +519,7 @@ K.Pill {
                             id: opt
                             required property var modelData
                             width: qc.width; implicitHeight: oc.implicitHeight + 10; radius: 8
-                            color: oma.containsMouse ? "#33ffffff" : "#1effffff"
+                            color: oma.containsMouse ? K.Theme.veil(0x33) : K.Theme.veil(0x1e)
                             Column {
                                 id: oc
                                 anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 10; rightMargin: 10 }
@@ -531,7 +531,7 @@ K.Pill {
                     }
                     Rectangle {
                         visible: !!askBox.q && askBox.q.kind === "editor"
-                        width: qc.width; height: Math.min(160, ed.contentHeight + 14); radius: 8; color: "#14ffffff"
+                        width: qc.width; height: Math.min(160, ed.contentHeight + 14); radius: 8; color: K.Theme.veil(0x14)
                         border.width: 1; border.color: ed.activeFocus ? K.Theme.accent : K.Theme.faint
                         TextEdit {
                             id: ed
@@ -557,7 +557,7 @@ K.Pill {
                 spacing: 8
                 Rectangle {
                     width: pop.colW - (stopBtn.visible ? stopBtn.width + 8 : 0) - sendBtn.width - 8
-                    height: Math.max(34, Math.min(150, input.contentHeight + 16)); radius: 10; color: "#14ffffff"
+                    height: Math.max(34, Math.min(150, input.contentHeight + 16)); radius: 10; color: K.Theme.veil(0x14)
                     border.width: 1; border.color: input.activeFocus ? K.Theme.accent : K.Theme.faint
                     Text {
                         anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 8 }

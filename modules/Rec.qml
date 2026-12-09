@@ -173,7 +173,7 @@ K.Pill {
         property bool primary: false                      // the Enter default, filled like the current power profile
         signal picked()
         width: parent ? parent.width : 0; height: 36; radius: 10
-        color: primary ? K.Theme.accent : (cma.containsMouse ? "#33ffffff" : "transparent")
+        color: primary ? K.Theme.accent : (cma.containsMouse ? K.Theme.veil(0x33) : "transparent")
         opacity: primary && cma.containsMouse ? 0.85 : 1
         Row {
             anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }

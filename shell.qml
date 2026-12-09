@@ -16,7 +16,7 @@ ShellRoot {
         // notification icons. Rec, КРЕПОСТНОЙ, omp chat, TV and the tray live in its
         // popup and step out onto the bar while `loud`; Rec then comes right after it,
         // so its changing width shifts no other pill.
-        right:  [ M.Overflow { items: [rec, krep, collabPill, tvPill] }, M.Rec { id: rec }, Z.Zhor { id: zhor; fsActive: Kozy.fsActive; cPill: "transparent"; pillEdge: false; pillRadius: Theme.pillRadius; implicitHeight: Theme.pillH; anchors.verticalCenter: parent.verticalCenter }, M.Krepostnoy { id: krep }, M.Collab { id: collabPill; svc: collab }, M.Vpn {}, M.Layout {}, M.Tv { id: tvPill; on: tv.open; onClicked: tv.toggle() }, M.Dnd {}, M.Volume {}, M.Ping { id: pingPill }, M.Network { ping: pingPill }, M.Bluetooth {}, M.Battery {}, M.Clock {} ]
+        right:  [ M.Overflow { items: [rec, krep, collabPill, tvPill] }, M.Rec { id: rec }, Z.Zhor { id: zhor; fsActive: Kozy.fsActive; cBg: Theme.bg; cAccent: Theme.accent; cText: Theme.text; cDim: Theme.dim; cFaint: Theme.faint; cWarn: Theme.warn; cBad: Theme.bad; cPill: "transparent"; pillEdge: false; pillRadius: Theme.pillRadius; implicitHeight: Theme.pillH; anchors.verticalCenter: parent.verticalCenter }, M.Krepostnoy { id: krep }, M.Collab { id: collabPill; svc: collab }, M.Vpn {}, M.Layout {}, M.Tv { id: tvPill; on: tv.open; onClicked: tv.toggle() }, M.Dnd {}, M.Volume {}, M.Ping { id: pingPill }, M.Network { ping: pingPill }, M.Bluetooth {}, M.Battery {}, M.Clock {} ]
     }
     Osd {}
     Dictation { id: dict }

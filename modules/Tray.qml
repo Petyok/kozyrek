@@ -43,7 +43,7 @@ Row {
                 Rectangle {
                     visible: menu.stack.length > 0
                     width: menu.colW; height: 28; radius: 8
-                    color: backMa.containsMouse ? "#33ffffff" : "transparent"
+                    color: backMa.containsMouse ? K.Theme.veil(0x33) : "transparent"
                     Text { anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter } text: "‹  back"; color: K.Theme.dim; font.pixelSize: 12 }
                     MouseArea {
                         id: backMa; anchors.fill: parent; hoverEnabled: true
@@ -65,7 +65,7 @@ Row {
                         Rectangle {
                             visible: !row.modelData.isSeparator
                             anchors.fill: parent; radius: 8
-                            color: ma.containsMouse && row.modelData.enabled ? "#33ffffff" : "transparent"
+                            color: ma.containsMouse && row.modelData.enabled ? K.Theme.veil(0x33) : "transparent"
                             opacity: row.modelData.enabled ? 1 : 0.4
                             Row {
                                 anchors { left: parent.left; leftMargin: 8; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }

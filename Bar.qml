@@ -26,7 +26,7 @@ PanelWindow {
         anchors.fill: parent
         color: Theme.barBg
         // hairline under the strip, like the macOS menu bar edge
-        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: "#14ffffff" }
+        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.veil(0x14) }
     }
 
     Row {

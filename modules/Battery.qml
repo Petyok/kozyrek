@@ -83,7 +83,7 @@ K.Pill {
             Rectangle {
                 width: menu.colW; height: 32; radius: 8
                 readonly property bool cur: root.profile === modelData.id
-                color: cur ? K.Theme.accent : (ma.containsMouse ? "#33ffffff" : "transparent")
+                color: cur ? K.Theme.accent : (ma.containsMouse ? K.Theme.veil(0x33) : "transparent")
                 Row {
                     anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
                     spacing: 10

@@ -120,17 +120,17 @@ Scope {
                 height: 52
                 width: row.implicitWidth + 30
                 radius: height / 2
-                color: "#b8141826"
+                color: Theme.bg
                 border.width: 1
-                border.color: "#2effffff"
+                border.color: Theme.veil(0x2e)
                 Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
                 Rectangle {                           // top sheen
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
                     height: parent.height / 2; radius: parent.radius - 1
                     gradient: Gradient {
-                        GradientStop { position: 0; color: "#14ffffff" }
-                        GradientStop { position: 1; color: "#00ffffff" }
+                        GradientStop { position: 0; color: Theme.veil(0x14) }
+                        GradientStop { position: 1; color: Theme.veil(0x00) }
                     }
                 }
 
@@ -187,7 +187,7 @@ Scope {
                                 width: 3; radius: 1.5
                                 height: 4 + 24 * Math.sqrt(root.bars[index])    // sqrt: a quiet voice still moves the bars
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "white"
+                                color: Theme.text
                                 opacity: root.st === "listening" ? 0.35 + 0.65 * (index + 1) / root.nBars : 0.3
                                 Behavior on height { NumberAnimation { duration: 80; easing.type: Easing.OutQuad } }
                             }
