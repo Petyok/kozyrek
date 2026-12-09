@@ -38,7 +38,23 @@ K.Pill {
             Text { text: "Sound"; color: K.Theme.text; font.pixelSize: 15; font.bold: true; anchors.verticalCenter: parent.verticalCenter; width: menu.colW - 60 }
             Switch { checked: !root.muted; onToggled: root.audio.muted = !checked }
         }
-        Text { text: root.sink?.description ?? ""; color: K.Theme.dim; font.pixelSize: 12; elide: Text.ElideRight; width: menu.colW }
+        // Output devices: click one to make it the default sink (streams follow via WirePlumber).
+        Repeater {
+            model: Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && n.audio)
+            Rectangle {
+                required property var modelData
+                readonly property bool current: modelData === root.sink
+                width: menu.colW; height: 28; radius: 8
+                color: ma.containsMouse ? K.Theme.veil(0x33) : "transparent"
+                Text {
+                    anchors { left: parent.left; leftMargin: 8; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                    text: (parent.current ? "✓  " : "    ") + (modelData.description || modelData.nickname || modelData.name)
+                    color: parent.current ? K.Theme.accent : K.Theme.dim
+                    font.pixelSize: 12; elide: Text.ElideRight
+                }
+                MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onClicked: Pipewire.preferredDefaultAudioSink = modelData }
+            }
+        }
         Row {
             width: menu.colW
             spacing: 8
