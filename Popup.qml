@@ -55,7 +55,7 @@ PopupWindow {
         id: sheet
         anchors.fill: parent
         radius: 18
-        color: Theme.bg
+        color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 1)   // popups get no blur behind: solid, or the window below reads through
         border.color: Theme.faint
         border.width: 1
         opacity: 0
