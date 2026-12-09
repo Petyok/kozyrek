@@ -4,9 +4,9 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Widgets
 
-// macOS Cmd+Tab: hold Cmd, tap Tab to walk the apps (most recently used first),
-// release Cmd to switch; Shift+Tab walks back. One entry per app, standing for its
-// most recently used window. Hyprland binds reach it as global shortcuts
+// macOS Cmd+Tab: hold Cmd, tap Tab to walk the windows (most recently used first),
+// release Cmd to switch; Shift+Tab walks back. One entry per window, so two terminals
+// are two entries. Hyprland binds reach it as global shortcuts
 // (quickshell:switcher-next / -prev / -commit), so a press spawns no process.
 Scope {
     id: root
@@ -14,13 +14,11 @@ Scope {
     property int sel: 0
     property var apps: []
 
-    // Windows on normal workspaces, most recently focused first, one per class.
+    // Windows on normal workspaces, most recently focused first.
     function collect() {
-        const seen = {}
         return Hyprland.toplevels.values
             .filter(t => t.lastIpcObject?.class !== undefined && (t.lastIpcObject.workspace?.id ?? 1) > 0)
             .sort((a, b) => a.lastIpcObject.focusHistoryID - b.lastIpcObject.focusHistoryID)
-            .filter(t => seen[t.lastIpcObject.class] ? false : (seen[t.lastIpcObject.class] = true))
     }
     function step(d) {
         if (!open) {
@@ -40,7 +38,8 @@ Scope {
 
     GlobalShortcut { name: "switcher-next";   onPressed: root.step(1) }
     GlobalShortcut { name: "switcher-prev";   onPressed: root.step(-1) }
-    GlobalShortcut { name: "switcher-commit"; onPressed: root.commit() }
+    // Bound to the release of Cmd: Hyprland passes a release bind on as "released", not "pressed"
+    GlobalShortcut { name: "switcher-commit"; onPressed: root.commit(); onReleased: root.commit() }
     GlobalShortcut { name: "switcher-cancel"; onPressed: root.open = false }   // Esc while Cmd is held
 
     PanelWindow {
@@ -96,7 +95,13 @@ Scope {
                 id: name
                 anchors { horizontalCenter: parent.horizontalCenter; top: row.bottom; topMargin: 6 }
                 readonly property var t: root.apps[root.sel]
-                text: t ? (DesktopEntries.heuristicLookup(t.lastIpcObject?.class ?? "")?.name ?? t.lastIpcObject?.class ?? "") : ""
+                readonly property string cls: t?.lastIpcObject?.class ?? ""
+                readonly property string app: DesktopEntries.heuristicLookup(cls)?.name ?? cls
+                // several windows of one app: the window title tells them apart
+                readonly property bool twins: root.apps.filter(a => a.lastIpcObject?.class === cls).length > 1
+                text: t ? (twins ? app + " — " + (t.title ?? "") : app) : ""
+                width: Math.min(implicitWidth, row.width)
+                elide: Text.ElideRight
                 color: Theme.text
                 font.pixelSize: Theme.fontPx
             }
