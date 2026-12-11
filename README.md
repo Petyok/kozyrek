@@ -24,8 +24,7 @@ A macOS-style menu bar: one frosted strip across the top, flat items.
 Plus: notification popups (top-right, DND, actions, images), an OSD for
 volume / screen brightness / keyboard brightness driven over IPC, Mission
 Control (`ipc call overview open`): all workspaces with live window thumbnails,
-a Cmd+Tab app switcher, and hot corners (bottom left: Mission Control, bottom
-right: desktop).
+and a Cmd+Tab app switcher.
 
 The call recorder is one pill: click to record a call, click again, answer
 "Turn recorded audio to text?", and a local speaker-labelled transcript
