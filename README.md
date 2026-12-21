@@ -1,6 +1,6 @@
 # 🐐rek
 
-[![vibecoded](https://img.shields.io/badge/vibecoded-100%25-b69ad6)](#model-credits) [![release](https://img.shields.io/github/v/release/Petyok/kozyrek)](https://github.com/Petyok/kozyrek/releases) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![quickshell](https://img.shields.io/badge/quickshell-0.3-705492)
+[![vibecoded](https://img.shields.io/badge/vibecoded-100%25-b69ad6)](#model-credits) [![release](https://img.shields.io/github/v/release/Petyok/kozyrek)](https://github.com/Petyok/kozyrek/releases) [![license](https://img.shields.io/badge/license-MITNC--1.0-red)](LICENSE) ![quickshell](https://img.shields.io/badge/quickshell-0.3-705492)
 
 One Quickshell process for a Hyprland desktop: bar, notification daemon and
 OSD. Built to replace HyprPanel + swayosd + two standalone widgets on a 2-core
@@ -89,3 +89,11 @@ Designed and written with Claude (Fable 5.1) in Claude Code; the spec and the
 plan were reviewed adversarially by a second Claude instance before a line of
 QML was written. Human in the loop: taste, testing on the actual laptop, and
 the goat.
+
+## License
+
+[MITNC-1.0](LICENSE) covers original kozyrek material. It grants MIT-style
+permissions except to Anthropic and the other parties listed in Section 2.
+The [vendored omp code](collab/vendor/LICENSE) remains MIT. The `zhor`
+submodule follows the license at its pinned revision. The captured protocol
+data in `tv/handshake.json` is excluded from this grant.
