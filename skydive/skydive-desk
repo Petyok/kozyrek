@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Split-screen help for a Skydive session on Hyprland.
+
+on | off                    make the active window obvious and stop focus following the mouse; undo it
+windows                     one line: what is on screen, where, and which window is active
+focus left|right|up|down    move the focus, then print the same line
+"""
+import json, subprocess, sys
+
+# The originals stay in Hyprland's own Lua state: they survive a bar restart, and a config reload
+# drops them together with the changes. follow_mouse = 2: scrolling follows the pointer, typing a click.
+ON = """if not kozyrek_skydive then
+  local get = hl.get_config
+  kozyrek_skydive = {
+    input = { follow_mouse = get("input.follow_mouse") },
+    general = { border_size = get("general.border_size"), col = { active_border = get("general.col.active_border") } },
+    decoration = { dim_inactive = get("decoration.dim_inactive"), dim_strength = get("decoration.dim_strength") },
+  }
+  hl.config({
+    input = { follow_mouse = 2 },
+    general = { border_size = 3, col = { active_border = "rgba(ff8a00ff)" } },
+    decoration = { dim_inactive = true, dim_strength = 0.25 },
+  })
+end"""
+OFF = "if kozyrek_skydive then hl.config(kozyrek_skydive) kozyrek_skydive = nil end"
+
+
+def hyprctl(*args):
+    out = subprocess.run(["hyprctl", *args], capture_output=True, text=True, timeout=2, check=True).stdout
+    if args[0] != "-j" and out.strip() != "ok":
+        sys.exit(out.strip() or "hyprctl failed")
+    return out
+
+
+def place(win, mon):
+    """Where the window's centre is; a centre near the middle means it spans that direction."""
+    w, h = mon["width"] / mon["scale"], mon["height"] / mon["scale"]
+    if mon["transform"] % 2:
+        w, h = h, w
+    x = (win["at"][0] + win["size"][0] / 2 - mon["x"]) / w
+    y = (win["at"][1] + win["size"][1] / 2 - mon["y"]) / h
+    words = ["top" if y < .4 else "bottom" if y > .6 else "", "left" if x < .4 else "right" if x > .6 else ""]
+    return " ".join(filter(None, words)) or "middle"
+
+
+def describe(clients, mon, active):
+    ws = mon["specialWorkspace"]["name"] or mon["activeWorkspace"]["name"]
+    clients = [c for c in clients if c["mapped"] and not c["hidden"]]
+    here = sorted((c for c in clients if c["workspace"]["name"] == ws), key=lambda c: (c["at"], c["address"]))
+    away = sorted({c["class"] for c in clients if c["workspace"]["name"] != ws})
+    parts = [("whole screen" if len(here) == 1 else place(c, mon)) + ": " + c["class"]
+             + (" (ACTIVE, typing goes here)" if c["address"] == active else "") for c in here]
+    line = "; ".join(parts) or "no windows here"
+    return line + (". On other workspaces: " + ", ".join(away) if away else "")
+
+
+def main(args):
+    if args in (["on"], ["off"]):
+        hyprctl("eval", ON if args == ["on"] else OFF)
+        return
+    if len(args) == 2 and args[0] == "focus" and args[1] in ("left", "right", "up", "down"):
+        hyprctl("dispatch", f'hl.dsp.focus({{direction="{args[1]}"}})')
+    elif args != ["windows"]:
+        sys.exit(__doc__)
+    mon = next(m for m in json.loads(hyprctl("-j", "monitors")) if m["focused"])
+    active = json.loads(hyprctl("-j", "activewindow")).get("address")
+    print(describe(json.loads(hyprctl("-j", "clients")), mon, active)[:400])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

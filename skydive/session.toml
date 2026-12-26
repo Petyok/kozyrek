@@ -2,7 +2,29 @@ hyprland_bindings = false
 context = """
 This is Hyprland. To open or go to an app, use hotkey spotlight and search by app name. Prefer the Switch result (running window, e.g. org.telegram.desktop for Telegram) over Open (new launch). Switch follows the app to its existing workspace. Only launch when there is no matching running window. Check the next screen before typing anything into the app.
 Use the listed workspace actions instead of modifier shortcuts to change workspaces. A window change or the user helping you is not a request to disconnect. Wait for instructions when done.
+Windows often share the screen side by side. The ACTIVE window has a bright orange border and the others are dimmed. Typing and shortcuts go only to the active window. Moving the mouse does not change it; clicking inside a window or the focus actions do. A newly opened app usually takes half of the screen next to the previous one: this is normal, continue in the new window.
+Before typing, check that the app you need has the orange border. If not, use a focus action and look again. When the screen is split and you are unsure, run the windows action: it says which app is where and which one is active. Keep track of which half belongs to which app when copying between them. If an app opens on a start screen, choose what the task needs there first, for example Writer Document in LibreOffice.
 """
+
+[actions."windows"]
+description = "List the windows on screen, where each one is and which is active."
+argv = ["skydive-desk", "windows"]
+
+[actions."focus left"]
+description = "Make the window to the left active."
+argv = ["skydive-desk", "focus", "left"]
+
+[actions."focus right"]
+description = "Make the window to the right active."
+argv = ["skydive-desk", "focus", "right"]
+
+[actions."focus up"]
+description = "Make the window above active."
+argv = ["skydive-desk", "focus", "up"]
+
+[actions."focus down"]
+description = "Make the window below active."
+argv = ["skydive-desk", "focus", "down"]
 
 [actions."workspace left"]
 description = "Switch to the previous occupied workspace without moving a window."

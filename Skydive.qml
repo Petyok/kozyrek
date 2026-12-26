@@ -42,7 +42,7 @@ Scope {
             client.endReason = ""
             client.startedAt = Date.now()
             phase = "connecting"
-            // Use only the two fixed workspace actions, never the standalone app's presets.
+            // Use only the fixed window and workspace actions, never the standalone app's presets.
             const dir = Quickshell.shellDir + "/skydive"
             client.exec(["/usr/bin/env", "PATH=" + dir + ":" + Quickshell.env("HOME") + "/.local/bin:" + Quickshell.env("PATH"),
                          "freefall", "--mode", "linux", "--interactive", "--config", dir + "/session.toml",
@@ -102,6 +102,20 @@ Scope {
             name: "skydive-escape"
             onPressed: { if (escapeWindow.running) root.stop(); else escapeWindow.start() }
         }
+    }
+    // Bright active window and click-to-focus while a session runs. One change at a time, so a quick
+    // start and stop cannot arrive in the wrong order. The first run undoes what a bar restart left.
+    onBusyChanged: desk.sync()
+    Component.onCompleted: desk.sync()
+    Process {
+        id: desk
+        property bool applied: false
+        function sync() {
+            if (running) return
+            applied = root.busy
+            exec([Quickshell.shellDir + "/skydive/skydive-desk", applied ? "on" : "off"])
+        }
+        onExited: if (applied !== root.busy) sync()
     }
     Timer { id: escapeWindow; interval: 1000 }
     Timer { id: deadline; interval: 5000; onTriggered: if (client.running) client.signal(9) }

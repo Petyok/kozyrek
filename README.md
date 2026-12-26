@@ -59,7 +59,10 @@ your Codex sign-in and operate your apps. The capsule ignores Freefall's
 desktop presets and limits sessions to 30 minutes. In Skydive's Rofi search,
 **Switch** focuses a matching window across workspaces before **Open**
 launches a new instance. Only app IDs, not window titles, appear in that list.
-The two local actions in `skydive/session.toml` switch workspaces left/right.
+While a session runs, the active window gets an orange border, the others are
+dimmed, and only a click or a focus command changes the focus; stopping puts
+your settings back. The local actions in `skydive/session.toml` list the
+windows on screen, move the focus and switch workspaces.
 Double Esc stops a session: bind Escape to the global shortcut
 `quickshell:skydive-escape` (non-consuming), and set `keybinds = false`,
 `repeat_rate = 0` and `release_pressed_on_close = true` for the Hyprland device
