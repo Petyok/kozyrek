@@ -20,6 +20,7 @@ ShellRoot {
     }
     Osd {}
     Dictation { id: dict }
+    Skydive {}
     Tv { id: tv }
     Collab { id: collab }
     Overview { id: overview }

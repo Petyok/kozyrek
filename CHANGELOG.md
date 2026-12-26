@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Skydive capsule: type a request or start voice, review action confirmations, and stop sharing without a separate Freefall window. `skydive voice` toggles screen and microphone sharing immediately; `skydive open` only opens the composer.
+- Skydive searches running windows before launching apps, can switch between occupied workspaces, and shows why a session ended.
 - Microphone in the sound popup: mute switch, input device list, a 0–100 % slider (the number turns amber under 45 %, too low to be heard) and a live input level, which opens the microphone only while the popup is open. The pill shows a microphone sign while a program uses it or it is muted; amber means muted or too low.
 - Cmd+Tab app switcher (`Switcher.qml`): hold Cmd, tap Tab to walk the apps most recently used first (one entry per app), release Cmd to switch; Shift+Tab walks back. Driven by Hyprland binds through global shortcuts `quickshell:switcher-next`, `-prev` and `-commit` (the last on the modifier's release), so a key press spawns no process.
 - Mission Control (`Overview.qml`): every workspace of the focused monitor as a card with live window thumbnails over a dimmed backdrop. Click a window to focus it, a card to switch to it; Esc or a click on the backdrop closes. `overview` IPC target: `qs -c kozyrek ipc call overview open|close|toggle` (bound to a 3-finger swipe up/down in hyprland.lua). Sends Lua dispatches, as the Lua config no longer parses `dispatch workspace N`.

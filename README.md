@@ -48,6 +48,23 @@ mic level and the latest words. Recognition runs on the laptop's CPU with the
 call recorder's model, loaded only for the dictation. Setup, internals and
 limits: [docs/dict.md](docs/dict.md).
 
+Skydive: `qs -c kozyrek ipc call skydive voice` starts sharing the focused
+display and microphone immediately; repeat it to stop. Use `skydive open`
+for the text capsule without connecting. Enter shares the focused display
+and sends your request without the mic. The small live indicator
+reopens the input for follow-ups. Its square stops sharing, as does
+`qs -c kozyrek ipc call skydive stop`. Requires [Freefall](https://github.com/colonelpanic8/freefall)
+in `~/.local/bin` or on PATH, and a Skydive-enabled account. Freefall can use
+your Codex sign-in and operate your apps. The capsule ignores Freefall's
+desktop presets and limits sessions to 30 minutes. In Skydive's Rofi search,
+**Switch** focuses a matching window across workspaces before **Open**
+launches a new instance. Only app IDs, not window titles, appear in that list.
+The two local actions in `skydive/session.toml` switch workspaces left/right.
+Double Esc stops a session: bind Escape to the global shortcut
+`quickshell:skydive-escape` (non-consuming), and set `keybinds = false`,
+`repeat_rate = 0` and `release_pressed_on_close = true` for the Hyprland device
+`hl-virtual-keyboard-wtype`. Without them, typed Cyrillic counts as Esc.
+
 TV remote for a CVTE / MHShare TV (the one the MHShare phone app drives): a
 floating overlay with a touchpad that is the TV screen in miniature, d-pad,
 Back/Home/Menu and volume, plus `tv/tvctl` for keybinds and scripts. The link

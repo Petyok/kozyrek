@@ -1,0 +1,13 @@
+hyprland_bindings = false
+context = """
+This is Hyprland. To open or go to an app, use hotkey spotlight and search by app name. Prefer the Switch result (running window, e.g. org.telegram.desktop for Telegram) over Open (new launch). Switch follows the app to its existing workspace. Only launch when there is no matching running window. Check the next screen before typing anything into the app.
+Use the listed workspace actions instead of modifier shortcuts to change workspaces. A window change or the user helping you is not a request to disconnect. Wait for instructions when done.
+"""
+
+[actions."workspace left"]
+description = "Switch to the previous occupied workspace without moving a window."
+argv = ["hyprctl", "dispatch", 'hl.dsp.focus({workspace="e-1"})']
+
+[actions."workspace right"]
+description = "Switch to the next occupied workspace without moving a window."
+argv = ["hyprctl", "dispatch", 'hl.dsp.focus({workspace="e+1"})']

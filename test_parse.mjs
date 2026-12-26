@@ -10,7 +10,23 @@ import { join } from "node:path";
 const src = readFileSync(new URL("./lib/parse.js", import.meta.url), "utf8");
 const P = new Function(src + "; return { ipMonitor, pingLine, pingAdd, pingBins, pingStats, pingScale, stepVolume, brightnessArg, brightnessctl, wifiGlyph, batteryGlyph, wsSort, " +
     "recInit, recParse, recReduce, recLive, recClick, recToggle, fmtClock, fmtEta, recEta, recPillText, recGlyph, " +
-    "recErrorTitle, recAskLine, recDoneBody, recDoneArgv, dictLang, screenrecStatus, screenrecCtlPos, parseTimer };")();
+    "recErrorTitle, recAskLine, recDoneBody, recDoneArgv, dictLang, screenrecStatus, screenrecCtlPos, parseTimer, skydiveText, skydiveEnd };")();
+
+test("Skydive: distinguish a hangup from a closed channel without logging remote detail", () => {
+    assert.equal(P.skydiveEnd("[DISCONNECTED] Remote hangup"), "Skydive ended the session");
+    assert.equal(P.skydiveEnd("[DISCONNECTED] Data channel closed"), "Skydive connection closed");
+    assert.equal(P.skydiveEnd("[DISCONNECTED] Session closed (private text)"), "Skydive session closed");
+    assert.equal(P.skydiveEnd("[TIMEOUT] Reached 1800s"), "Session time limit reached");
+});
+
+test("Skydive: a paste stays one instruction and never answers an approval", () => {
+    assert.equal(P.skydiveText("  найди\r\n/allow\n/quit "), "найди /allow /quit");
+    assert.equal(P.skydiveText("  \n\u0085 "), "");
+    assert.equal(P.skydiveText("\u0085/allow"), "Message: /allow");
+    for (const word of ["yes", "Y", "N", "No", "/allow", "/yes", "/deny", "/quit", "/overlay off"])
+        assert.equal(P.skydiveText(word), "Message: " + word);
+    assert.equal(P.skydiveText("yes please"), "yes please");
+});
 
 test("ipMonitor parses add/delete lines", () => {
     assert.deepEqual(P.ipMonitor("5: wg0: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1420 qdisc noqueue state UNKNOWN group default"), { name: "wg0", deleted: false });

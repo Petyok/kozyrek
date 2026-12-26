@@ -1,0 +1,9 @@
+#!/bin/sh
+# Freefall invokes `rofi -show drun`. Keep matching windows ahead of launchers,
+# even when the desktop entry matches better than the Wayland app ID.
+export PATH="${PATH#*:}"
+if [ "$#" = 2 ] && [ "$1" = -show ] && [ "$2" = drun ]; then
+    set -- -show combi -modes combi -combi-modes window,drun -no-sort \
+        -display-window Switch -display-drun Open -window-format '{c}' -window-match-fields class
+fi
+exec rofi "$@"
