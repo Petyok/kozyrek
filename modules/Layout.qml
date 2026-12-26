@@ -27,6 +27,7 @@ K.Pill {
         function onRawEvent(event) {
             if (event.name !== "activelayout") return
             var p = event.data.split(",")
+            if (p[0].startsWith("hl-virtual-keyboard")) return   // typed text (wtype, Skydive), not a language switch
             root.layout = root.short(p[p.length - 1])
         }
     }
