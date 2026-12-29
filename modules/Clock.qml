@@ -136,9 +136,12 @@ K.Pill {
     // App name "kozyrek-alarm" lets Notifications.qml through do-not-disturb.
     function ring(it) {
         var alarm = it.kind === "alarm"
-        Quickshell.execDetached(["notify-send", "-a", "kozyrek-alarm", "-u", "critical", "-t", "60000",
+        // The sound lives as long as the card: a click, ✕ or expiry ends notify-send -w and cuts it off.
+        var run = 'notify-send -w -a kozyrek-alarm -u critical -t 60000 -- "$1" "$2" & n=$!; '
+                + 'for i in 1 2 3; do paplay /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga & s=$!; '
+                + 'wait -n $n $s; kill -0 $n 2>/dev/null || { kill $s 2>/dev/null; break; }; done'
+        Quickshell.execDetached(["bash", "-c", run, "bash",
                                  alarm ? "⏰ Будильник " + hhmm(new Date(it.at)) : "⏳ Таймер", it.label])
-        Quickshell.execDetached(["sh", "-c", "for i in 1 2 3; do paplay /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga; done"])
     }
 
     // ── pill content ──
